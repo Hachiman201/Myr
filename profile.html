@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h2>Students Entrepreneur Hub</h2>
+    <nav>
+      <a href="ent.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Create Your Profile</h2>
+
+    
+    <form id="profile-form" class="profile-form">
+      <label for="role">I am a:</label><br>
+      <select id="role" name="role">
+        <option value="buyer">Buyer</option>
+        <option value="seller">Seller</option>
+      </select><br><br>
+
+      <label for="fullname">Full Name</label><br>
+      <input type="text" id="fullname" required><br><br>
+
+      <label for="email">Email</label><br>
+      <input type="email" id="email" required><br><br>
+
+      <label for="phone">Phone Number</label><br>
+      <input type="text" id="phone"><br><br>
+
+      <label for="bio">Bio / Business Description</label><br>
+      <textarea id="bio" rows="4"></textarea><br><br>
+
+      <label for="profile-pic">Upload Profile Picture</label><br>
+      <input type="file" id="profile-pic" accept="image/*"><br><br>
+
+      <div id="seller-extra">
+        <label for="business">Business Name</label><br>
+        <input type="text" id="business"><br><br>
+
+        <label for="products">Products/Services</label><br>
+        <input type="text" id="products"><br><br>
+      </div>
+
+      <button type="submit">Save Profile</button>
+    </form>
+
+    <div id="profile-display" class="profile-display" style="display:none;">
+      <h2>My Profile</h2>
+      <img id="display-pic" src="" alt="Profile Picture" style="width:120px; border-radius:50%;"><br><br>
+      <p><strong>Role:</strong> <span id="display-role"></span></p>
+      <p><strong>Name:</strong> <span id="display-name"></span></p>
+      <p><strong>Email:</strong> <span id="display-email"></span></p>
+      <p><strong>Phone:</strong> <span id="display-phone"></span></p>
+      <p><strong>Bio:</strong> <span id="display-bio"></span></p>
+      <div id="seller-info" style="display:none;">
+        <p><strong>Business:</strong> <span id="display-business"></span></p>
+        <p><strong>Products:</strong> <span id="display-products"></span></p>
+      </div>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("profile-form");
+    const display = document.getElementById("profile-display");
+    const sellerExtra = document.getElementById("seller-extra");
+    const sellerInfo = document.getElementById("seller-info");
+
+    document.getElementById("role").addEventListener("change", function() {
+      sellerExtra.style.display = this.value === "seller" ? "block" : "none";
+    });
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const role = document.getElementById("role").value;
+      const fullname = document.getElementById("fullname").value;
+      const email = document.getElementById("email").value;
+      const phone = document.getElementById("phone").value;
+      const bio = document.getElementById("bio").value;
+      const business = document.getElementById("business").value;
+      const products = document.getElementById("products").value;
+
+      document.getElementById("display-role").innerText = role;
+      document.getElementById("display-name").innerText = fullname;
+      document.getElementById("display-email").innerText = email;
+      document.getElementById("display-phone").innerText = phone;
+      document.getElementById("display-bio").innerText = bio;
+
+      if(role === "seller") {
+        sellerInfo.style.display = "block";
+        document.getElementById("display-business").innerText = business;
+        document.getElementById("display-products").innerText = products;
+      } else {
+        sellerInfo.style.display = "none";
+      }
+
+      const fileInput = document.getElementById("profile-pic");
+      if(fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById("display-pic").src = e.target.result;
+        }
+        reader.readAsDataURL(fileInput.files[0]);
+      }
+
+      form.style.display = "none";
+      display.style.display = "block";
+    });
+
+    function logout() {
+      form.reset();
+      form.style.display = "block";
+      display.style.display = "none";
+      sellerExtra.style.display = "none";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #fafafa;
+  color: #333;
+}
+
+header {
+  background: #fff;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header nav a {
+  margin-left: 15px;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+button, .btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #d9b3b3;
+  color: #fff;
+  cursor: pointer;
+  margin: 5px;
+  text-decoration: none;
+}
+
+button:hover, .btn:hover {
+  background: #c28a8a;
+}
+
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 20px;
+}
+
+.grid img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.products img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+
+.cart {
+  max-width: 700px;
+  margin: auto;
+  text-align: left;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0;
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.cart-item img {
+  width: 80px;
+  border-radius: 6px;
+}
+
+.profile-form {
+  max-width: 600px;
+  margin: auto;
+  text-align: left;
+}
+
+.profile-form input,
+.profile-form select,
+.profile-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.profile-form button {
+  width: 100%;
+  margin-top: 15px;
+  background: #d9b3b3;
+  color: white;
+  font-size: 16px;
+}
+
+.profile-form button:hover {
+  background: #c28a8a;
+}
